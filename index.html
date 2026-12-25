@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PU Companion · BE Computer library</title>
+    <meta
+      name="description"
+      content="Find Purbanchal University BE Computer past questions, chapter notes, slides and syllabi. Bookmark files for offline study and calculate GPA."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="library.css" />
+    <script src="catalog.js" defer></script>
+    <script src="library.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a href="./" class="brand"
+          ><img alt="" src="mark.svg" width="38" height="38" />PU Companion</a
+        >
+        <button id="theme" aria-label="Dark mode" title="Dark mode"></button>
+        <button id="gpa">
+          <i data-icon="calc"></i> GPA<span> calculator</span>
+        </button>
+        <a
+          class="primary"
+          href="https://github.com/Sudip-S/Purbanchal_University_BE_Computer_Complete_Notes/issues/new?template=resource.yml"
+          ><i data-icon="plus"></i>Contribute</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="eyebrow">
+          PURBANCHAL UNIVERSITY &nbsp; / &nbsp; BE COMPUTER
+        </div>
+        <h1>Study library</h1>
+        <label class="search"
+          ><i data-icon="search"></i>
+          <input
+            type="search"
+            placeholder="Search subjects, chapters or past papers"
+            id="search"
+            aria-label="Search resources"
+          />
+          <kbd>/</kbd>
+        </label>
+      </section>
+      <div class="workspace">
+        <aside>
+          <nav aria-label="Library">
+            <button data-view="all">
+              <i data-icon="library"></i>All resources <b></b>
+            </button>
+            <button data-view="saved">
+              <i data-icon="bookmark"></i>Bookmarks <b></b>
+            </button>
+            <button data-view="recent">
+              <i data-icon="recent"></i>Recent <b></b>
+            </button>
+          </nav>
+          <section class="exam">
+            <h2><i data-icon="calendar"></i>Exam countdown</h2>
+            <div id="countdown"></div>
+            <button id="schedule"></button>
+          </section>
+        </aside>
+        <section class="results">
+          <div class="filters">
+            <select id="semester" aria-label="Semester">
+              <option value="">All semesters</option>
+              <option value="4">Semester 4</option>
+              <option value="6">Semester 6</option>
+              <option value="0">Unassigned</option>
+            </select>
+            <select id="subject" aria-label="Subject"></select>
+            <select id="type" aria-label="Resource type">
+              <option value="">All formats</option>
+              <option>Past papers</option>
+              <option>Notes</option>
+              <option>Slides</option>
+              <option>Syllabus</option>
+            </select>
+            <button id="reset">Clear filters</button>
+          </div>
+          <div class="summary">
+            <h2 id="heading">All resources</h2>
+            <span id="total" aria-live="polite"></span>
+          </div>
+          <p id="notice" role="status"></p>
+          <div id="list"></div>
+          <noscript
+            >Enable JavaScript to search, or
+            <a
+              href="https://github.com/Sudip-S/Purbanchal_University_BE_Computer_Complete_Notes"
+              >browse all files on GitHub</a
+            >.</noscript
+          >
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      Independent student resource by
+      <a href="https://github.com/Sudip-S">Sudip Seth</a> ·
+      <a
+        href="https://github.com/Sudip-S/Purbanchal_University_BE_Computer_Complete_Notes"
+        >GitHub</a
+      >
+      ·
+      <a
+        href="https://github.com/Sudip-S/Purbanchal_University_BE_Computer_Complete_Notes/issues/new"
+        >Report a problem</a
+      >
+    </footer>
+    <dialog id="examModal" aria-labelledby="examTitle">
+      <form id="examForm">
+        <h2 id="examTitle">Exam countdown</h2>
+        <label
+          >Exam name<input
+            id="examName"
+            required
+            maxlength="65"
+            pattern=".*\S.*"
+            placeholder="Communication Systems"
+        /></label>
+        <label
+          >Exam date<input type="date" id="examDate" required max="9999-12-31"
+        /></label>
+        <div class="buttons">
+          <button type="button" id="remove">Remove</button
+          ><button type="button" data-close>Cancel</button
+          ><button class="primary">Save exam</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="reader" aria-labelledby="docTitle">
+      <div class="dochead">
+        <h2 id="docTitle"></h2>
+        <button data-close aria-label="Close document">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div class="controls">
+        <button id="prev" aria-label="Previous page">←</button>
+        <input id="page" aria-label="Page number" type="number" min="1" />
+        <span id="pages"></span>
+        <button id="next" aria-label="Next page">→</button>
+        <button id="less" aria-label="Zoom out">−</button
+        ><button id="more" aria-label="Zoom in">+</button>
+        <a
+          id="original"
+          aria-label="Open original PDF"
+          target="_blank"
+          rel="noopener"
+          ><i data-icon="open"></i
+        ></a>
+        <a id="download" aria-label="Download PDF" download
+          ><i data-icon="download"></i
+        ></a>
+      </div>
+      <div id="sheet">
+        <p role="status"></p>
+        <canvas></canvas>
+      </div>
+    </dialog>
+    <dialog id="calculator" aria-labelledby="calcTitle">
+      <div class="dochead">
+        <h2 id="calcTitle">Quick GPA</h2>
+        <button data-close aria-label="Close calculator">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <p>
+        Enter credit hours and grades. Blank grades are skipped. An F counts for
+        zero points.
+      </p>
+      <div id="courses"></div>
+      <button id="add"><i data-icon="plus"></i>Add subject</button>
+      <div class="answer">Estimated GPA <output id="score">—</output></div>
+      <a
+        href="https://pu-gpa-calculators.vercel.app/"
+        target="_blank"
+        rel="noopener"
+        >Plan all eight semesters in PU Gradebook ↗</a
+      >
+    </dialog>
+  </body>
+</html>

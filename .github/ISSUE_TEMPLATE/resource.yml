@@ -1,0 +1,24 @@
+name: Suggest a resource
+description: Add a subject, past paper, syllabus or chapter to PU Companion.
+title: "[Resource] "
+body:
+  - type: input
+    id: course
+    attributes:
+      label: Semester, subject and chapter
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Material and source
+      description: Include a public link and credit the author. Remove names, roll numbers and private records.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Sharing permission
+      options:
+        - label: I have permission to share this resource publicly.
+          required: true

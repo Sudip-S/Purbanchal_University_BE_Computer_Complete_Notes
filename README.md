@@ -1,41 +1,34 @@
-# BE-Computer-Study-Resources
+# PU Companion
 
-### Overview
-Welcome to the BE Computer Study Resources repository! This repository is a collection of study notes, question banks, 
-and resources designed to support students pursuing a Bachelor's in Computer Engineering at Purbanchal University and TU.
+**[Open the study library](https://sudip-s.github.io/Purbanchal_University_BE_Computer_Complete_Notes/)** · [Calculate your CGPA](https://pu-gpa-calculators.vercel.app/) · [Suggest a resource](https://github.com/Sudip-S/Purbanchal_University_BE_Computer_Complete_Notes/issues/new?template=resource.yml)
 
-## Table of Contents
-Introduction
-Usage
-Contributing
-License
-Feedback and Support
+A searchable library for Purbanchal University BE Computer students. Browse 22 resources, save files for offline study, and set a countdown for your next exam. This is an independent student project.
 
-#### Introduction
-As students of BE Computer, we understand the challenges of navigating through the coursework and preparing for exams. 
-This repository aims to provide a centralized hub for study materials, fostering collaboration and knowledge-sharing among the student community.
+![PU Companion with search, semester filters, an exam countdown and past papers](preview.png)
 
-#### Usage
-Accessing Materials
-All study notes and question banks are organized by courses and topics in the Materials directory. Feel free to explore and download the resources relevant to your studies.
+## What’s available
 
-#### Contribution Guidelines
-We encourage contributions from fellow students to enhance the repository. If you have study materials, notes, or additional resources to share, please follow the contribution guidelines.
+| Collection | Contents |
+| --- | --- |
+| Semester 4 · Communication Systems | 17 pages of past questions and a syllabus |
+| Semester 6 · Past questions | 72 pages across multiple subjects |
+| Semester 6 · Multimedia Computing and Technology | Nine chapter slide decks and a course outline |
+| Information System Design | Nine PDF chapters covering chapters 1, 2 and 4–10. Semester unconfirmed. |
 
-#### Contributing
-We welcome contributions from the community to make this repository a valuable resource for everyone. To contribute, follow these steps:
+## Study offline
 
--Fork the repository.
--Create a new branch for your contributions.  
--Make your changes and commit them with clear messages.  
--Open a pull request, detailing the changes you've made.  
--Please adhere to our code of conduct during the contribution process.  
+Open the library online, select the bookmark beside a file and wait for the saved confirmation. Return to **Bookmarks** in the same browser to study offline. PDFs open in a page viewer with zoom and a direct link to the original. Slides and Word files download for use in a compatible app.
 
-#### License
-This repository is licensed under the MIT License. By contributing to this repository, you agree that your contributions will be licensed under the MIT License.
+Bookmarks, recent files, theme and exam date stay in the browser. Clearing site data removes them. Quick GPA excludes blank grades and counts F as zero. Use [PU Gradebook](https://pu-gpa-calculators.vercel.app/) to plan across semesters.
 
-#### Feedback and Support
-If you have questions, feedback, or encounter issues, please open an issue. We value your input and are here to help each other succeed in our academic endeavors.
-For further detail, visit [here](https://sudipseth.com.np)
+## Contribute
 
-Happy learning!
+Use the [resource form](https://github.com/Sudip-S/Purbanchal_University_BE_Computer_Complete_Notes/issues/new?template=resource.yml) or open a pull request. Include the semester, subject, source and author. Share only materials you have permission to distribute and remove private student information. Please follow our [code of conduct](CODE_OF_CONDUCT.md).
+
+## Development
+
+Serve the repository root with a static HTTP server, for example `python -m http.server 8000 --bind 127.0.0.1`, and open [localhost](http://127.0.0.1:8000/). No build step is required. Edit [catalog.js](catalog.js) to add files. Increment the shell version in [sw.js](sw.js) when changing the site or catalog so returning browsers refresh their offline copy.
+
+## Credits
+
+The multimedia slides credit Ramesh Basaula. Study materials retain their original authorship. The original repository specifies MIT for contributions. The PDF viewer uses [Mozilla PDF.js](https://github.com/mozilla/pdf.js) 5.1.91 under the [Apache 2.0 license](vendor/PDFjs-LICENSE).
