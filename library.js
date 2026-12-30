@@ -59,6 +59,11 @@ $("#theme").onclick = () => {
 
 let view = "all";
 const saved = new Set(read("saved", []));
+const positions = new Map();
+function lastPage(file) {
+  const page = positions.get(file.path) ?? read("page:" + file.path, 1);
+  return Number.isInteger(page) && page > 0 && page <= file.pages ? page : 1;
+}
 const pending = new Set();
 let recent = read("recent", []);
 const semester = $("#semester"),
@@ -171,12 +176,18 @@ function render() {
     download.href = f.url;
     download.title = download.ariaLabel = "Download " + f.title;
     download.onclick = () => remember(f);
-    if (f.pages)
+    if (f.pages) {
+      const page = lastPage(f);
+      if (page > 1) {
+        const hint = document.createElement("div");
+        hint.className = "resume";
+        hint.textContent = "Resume on page " + page;
+        item.querySelector(".info").append(hint);
+      }
       title.onclick = () => {
-        remember(f);
         openPDF(f);
       };
-    else {
+    } else {
       title.href = f.url;
       title.onclick = () => remember(f);
     }
@@ -263,7 +274,8 @@ render();
 const reader = $("#reader"),
   canvas = $("#sheet canvas"),
   statusText = $("#sheet p");
-let task,
+let activeFile,
+  task,
   pdf,
   number,
   scale,
@@ -273,6 +285,10 @@ async function paint() {
   if (!pdf) return;
   const token = ++sequence;
   painting?.cancel();
+  $("#share").disabled = true;
+  $("#manualLink").hidden = true;
+  $("#progress").textContent = "";
+  $("#restart").disabled = number === 1;
   $("#prev").disabled = number === 1;
   $("#next").disabled = number === pdf.numPages;
   $("#less").disabled = scale <= 1;
@@ -303,14 +319,26 @@ async function paint() {
     statusText.textContent = "";
     canvas.hidden = false;
     $("#sheet").scrollTo(0, 0);
+    // Record only rendered pages, never a failed or superseded request.
+    if (lastPage(activeFile) !== number) {
+      positions.set(activeFile.path, number);
+      write("page:" + activeFile.path, number);
+    }
+    $("#original").href = activeFile.url + "#page=" + number;
+    $("#progress").textContent = "Page " + number + " of " + pdf.numPages;
+    $("#share").disabled = false;
   } catch {
     if (token === sequence)
       statusText.textContent =
         "Couldn’t display this page. Open the original PDF using the arrow above.";
   }
 }
-async function openPDF(f) {
+async function openPDF(f, requestedPage = lastPage(f)) {
   const token = ++sequence;
+  activeFile = f;
+  $("#progress").textContent = "";
+  $("#manualLink").hidden = true;
+  $("#restart").disabled = $("#share").disabled = true;
   $("#docTitle").textContent = f.title;
   $("#original").href = $("#download").href = f.url;
   canvas.hidden = true;
@@ -336,7 +364,11 @@ async function openPDF(f) {
     const doc = await task.promise;
     if (sequence !== token) return;
     pdf = doc;
-    number = scale = 1;
+    remember(f);
+    number = requestedPage;
+    if (!Number.isInteger(number) || number < 1 || number > doc.numPages)
+      number = 1;
+    scale = 1;
     $("#pages").textContent = "/ " + pdf.numPages;
     $("#page").max = pdf.numPages;
     $("#page").disabled = false;
@@ -353,7 +385,59 @@ reader.onclose = () => {
   task?.destroy();
   pdf = task = painting = null;
   canvas.width = 0;
+  render();
+  const trigger = [...document.querySelectorAll("#list .title")].find(
+    (el) => el.closest("article").querySelector(".download").getAttribute("href") === activeFile.url,
+  );
+  trigger?.focus({ preventScroll: true });
 };
+$("#restart").onclick = () => {
+  number = 1;
+  paint();
+};
+reader.addEventListener("keydown", (event) => {
+  if (!pdf || event.target instanceof HTMLInputElement ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    $(event.key === "ArrowLeft" ? "#prev" : "#next").click();
+  }
+});
+$("#share").onclick = async () => {
+  const token = sequence;
+  const url = new URL(location.pathname, location.origin);
+  url.hash = new URLSearchParams({ pdf: activeFile.path, page: number });
+  try {
+    await navigator.clipboard.writeText(url.href);
+    if (token === sequence) $("#progress").textContent = "Link copied";
+  } catch {
+    if (token !== sequence) return;
+    const field = $("#manualLink");
+    field.value = url.href;
+    field.hidden = false;
+    field.select();
+    $("#progress").textContent = "Copy below";
+  }
+};
+
+function followPageLink() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  if (!params.has("pdf")) return;
+  // Resolve only catalog entries. A shared URL cannot supply an arbitrary file.
+  const file = files.find((f) => f.pages && f.path === params.get("pdf"));
+  const page = Number(params.get("page"));
+  history.replaceState(null, "", location.pathname + location.search);
+  if (!file || !Number.isInteger(page) || page < 1 || page > file.pages) {
+    notice("This page link is invalid. Choose a PDF from the library.");
+    return;
+  }
+  if (reader.open) {
+    reader.addEventListener("close", () => openPDF(file, page), { once: true });
+    reader.close();
+  } else openPDF(file, page);
+}
+window.addEventListener("hashchange", followPageLink);
+followPageLink();
 $("#prev").onclick = () => {
   number--;
   paint();

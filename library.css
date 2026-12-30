@@ -447,10 +447,41 @@ output {
   width: 62px;
   padding: 6px;
 }
+.reading-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding: 5px 0;
+}
+.reading-tools button {
+  font-size: clamp(12px, 2vw, 14px);
+  color: var(--green);
+  padding: 8px 5px;
+}
+#share {
+  background: var(--mint);
+  padding-inline: 9px;
+}
+#progress {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+#manualLink {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.resume {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+}
 #sheet {
   background: #cccfcf;
   overflow: auto;
-  height: 70dvh;
+  height: min(70dvh, max(140px, 92dvh - 190px));
   text-align: center;
   padding: 9px;
 }

@@ -1,4 +1,4 @@
-const shell = "pu-companion-shell-v1";
+const shell = "pu-companion-shell-v2";
 const books = "pu-companion-books";
 const paths = [
   "./",

@@ -19,7 +19,11 @@ A searchable library for Purbanchal University BE Computer students. Browse 22 r
 
 Open the library online, select the bookmark beside a file and wait for the saved confirmation. Return to **Bookmarks** in the same browser to study offline. PDFs open in a page viewer with zoom and a direct link to the original. Slides and Word files download for use in a compatible app.
 
-Bookmarks, recent files, theme and exam date stay in the browser. Clearing site data removes them. Quick GPA excludes blank grades and counts F as zero. Use [PU Gradebook](https://pu-gpa-calculators.vercel.app/) to plan across semesters.
+## Pick up where you left off
+
+Reopen a PDF to resume at the last page you viewed. Use **First page** to start over, or the left and right arrow keys to turn pages. **Copy page link** lets a classmate open the same page. If the browser blocks clipboard access, copy the displayed link manually. A shared link needs an internet connection unless the recipient has already saved the document offline.
+
+Reading positions, bookmarks, recent files, theme and exam date stay in the browser. Clearing site data removes them. Quick GPA excludes blank grades and counts F as zero. Use [PU Gradebook](https://pu-gpa-calculators.vercel.app/) to plan across semesters.
 
 ## Contribute
 
